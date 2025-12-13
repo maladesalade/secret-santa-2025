@@ -1,0 +1,72 @@
+[gd_resource type="SpriteFrames" load_steps=10 format=3 uid="uid://dn60bfkfjbv8j"]
+
+[ext_resource type="Texture2D" uid="uid://bw1gy5voux1ww" path="res://assets/images/spritesheets/santer.png" id="1_tvp00"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_tvp00"]
+atlas = ExtResource("1_tvp00")
+region = Rect2(0, 30, 17, 30)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_gpmcj"]
+atlas = ExtResource("1_tvp00")
+region = Rect2(17, 30, 17, 30)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_gv7o7"]
+atlas = ExtResource("1_tvp00")
+region = Rect2(34, 30, 17, 30)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_qxwcp"]
+atlas = ExtResource("1_tvp00")
+region = Rect2(51, 30, 17, 30)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_odctr"]
+atlas = ExtResource("1_tvp00")
+region = Rect2(0, 0, 17, 30)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_72eer"]
+atlas = ExtResource("1_tvp00")
+region = Rect2(17, 0, 17, 30)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_fggiu"]
+atlas = ExtResource("1_tvp00")
+region = Rect2(34, 0, 17, 30)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_aq7na"]
+atlas = ExtResource("1_tvp00")
+region = Rect2(51, 0, 17, 30)
+
+[resource]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_tvp00")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_gpmcj")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_gv7o7")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_qxwcp")
+}],
+"loop": true,
+"name": &"walk_left",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_odctr")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_72eer")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_fggiu")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_aq7na")
+}],
+"loop": true,
+"name": &"walk_right",
+"speed": 5.0
+}]
