@@ -1,11 +1,16 @@
-[gd_scene load_steps=3 format=3 uid="uid://b8pkokmj8q7m1"]
+[gd_scene load_steps=4 format=3 uid="uid://b8pkokmj8q7m1"]
 
 [ext_resource type="SpriteFrames" uid="uid://dn60bfkfjbv8j" path="res://assets/res/spriteframes/santer.tres" id="1_bqo4m"]
+[ext_resource type="Script" uid="uid://t3gu1l64qoxv" path="res://src/overworld/player.gd" id="1_f7iyd"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_bqo4m"]
 size = Vector2(11, 18)
 
 [node name="Player" type="CharacterBody2D"]
+collision_mask = 3
+script = ExtResource("1_f7iyd")
+speed = 100.0
+jump_speed = 300.0
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="."]
 position = Vector2(-0.5, -9)
@@ -18,3 +23,7 @@ centered = false
 offset = Vector2(-9, -30)
 
 [node name="Camera2D" type="Camera2D" parent="."]
+position = Vector2(0, -76)
+limit_left = 0
+limit_top = -216
+limit_bottom = 0

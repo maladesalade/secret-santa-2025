@@ -1,0 +1,21 @@
+[gd_scene load_steps=4 format=3 uid="uid://crp8nnyp3k1bi"]
+
+[ext_resource type="Script" uid="uid://b1ta8r44ike7m" path="res://src/overworld/level.gd" id="1_s6r7r"]
+[ext_resource type="PackedScene" uid="uid://b8pkokmj8q7m1" path="res://src/overworld/player.tscn" id="2_0jd2u"]
+
+[sub_resource type="SegmentShape2D" id="SegmentShape2D_0jd2u"]
+a = Vector2(0, -216)
+b = Vector2(0, 0)
+
+[node name="Level" type="Node2D"]
+script = ExtResource("1_s6r7r")
+
+[node name="Player" parent="." instance=ExtResource("2_0jd2u")]
+z_index = 1
+position = Vector2(20, -16)
+
+[node name="Wall" type="StaticBody2D" parent="."]
+collision_layer = 3
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Wall"]
+shape = SubResource("SegmentShape2D_0jd2u")
