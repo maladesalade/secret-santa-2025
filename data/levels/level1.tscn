@@ -1,15 +1,14 @@
-[gd_scene load_steps=3 format=4 uid="uid://b4isx7kfpflyq"]
+[gd_scene load_steps=2 format=4 uid="uid://b4isx7kfpflyq"]
 
 [ext_resource type="PackedScene" uid="uid://crp8nnyp3k1bi" path="res://src/overworld/level.tscn" id="1_6gn63"]
-[ext_resource type="TileSet" uid="uid://74arejhh544p" path="res://assets/res/tilesets/tileset.tres" id="2_nvx8n"]
 
 [node name="Level" instance=ExtResource("1_6gn63")]
 
 [node name="ItemsLayer" parent="." index="2"]
-tile_map_data = PackedByteArray("AAAGAPv/AQAAAAAAAQA=")
-tile_set = ExtResource("2_nvx8n")
+tile_map_data = PackedByteArray("AAAGAPv/AQAAAAAAAQAGAP7/AQAAAAAAAgA=")
 
 [node name="BaseLayer" parent="." index="3"]
 tile_map_data = PackedByteArray("AAAAAP7/AAACAAAAAAAAAP//AAAAAAEAAAAAAAAAAAACAAMAAAABAP7/AAACAAAAAAABAP//AAAAAAEAAAABAAAAAAABAAMAAAACAP7/AAACAAAAAAACAP//AAACAAEAAAACAAAAAAAAAAMAAAADAP//AAAAAAEAAAADAAAAAAABAAMAAAAEAPv/AAAEAAAAAAAEAPz/AAAEAAEAAAAEAP7/AAAAAAAAAAAEAP//AAACAAEAAAAEAAAAAAABAAMAAAAFAPv/AAACAAAAAAAFAPz/AAAAAAIAAAAFAP7/AAAAAAAAAAAFAP//AAABAAEAAAAFAAAAAAAAAAMAAAAGAPv/AAACAAAAAAAGAPz/AAABAAIAAAAGAP7/AAAAAAAAAAAGAP//AAACAAEAAAAGAAAAAAAAAAMAAAAHAPv/AAABAAAAAAAHAPz/AAAAAAIAAAAHAP7/AAACAAAAAAAHAP//AAACAAEAAAAHAAAAAAACAAMAAAAIAPv/AAABAAAAAAAIAPz/AAAAAAIAAAAIAP7/AAABAAAAAAAIAP//AAABAAEAAAAIAAAAAAAAAAMAAAAJAPv/AAADAAAAAAAJAPz/AAADAAEAAAAJAP7/AAAAAAAAAAAJAP//AAAAAAEAAAAJAAAAAAABAAMAAAAKAP7/AAAAAAAAAAAKAP//AAABAAEAAAAKAAAAAAABAAMAAAALAP7/AAAAAAAAAAALAP//AAAAAAEAAAALAAAAAAAAAAMAAAAMAP7/AAABAAAAAAAMAP//AAACAAEAAAAMAAAAAAACAAMAAAANAP7/AAACAAAAAAANAP//AAACAAEAAAANAAAAAAAAAAMAAAAOAP7/AAACAAAAAAAOAP//AAACAAEAAAAOAAAAAAABAAMAAAADAP7/AAAAAAAAAAA=")
 
-[connection signal="body_entered" from="ItemsLayer/Area2D" to="ItemsLayer/Area2D" method="_on_body_entered"]
+[connection signal="body_entered" from="ItemsLayer/@Area2D@47450" to="ItemsLayer/@Area2D@47450" method="_on_body_entered"]
+[connection signal="body_entered" from="ItemsLayer/Gift" to="ItemsLayer/Gift" method="_on_body_entered"]

@@ -1,7 +1,8 @@
-[gd_resource type="TileSet" load_steps=5 format=3 uid="uid://74arejhh544p"]
+[gd_resource type="TileSet" load_steps=6 format=3 uid="uid://74arejhh544p"]
 
 [ext_resource type="Texture2D" uid="uid://drsks72ldh5m0" path="res://assets/images/tilesets/tileset.png" id="1_huhkp"]
 [ext_resource type="PackedScene" uid="uid://7a2ijha2uc6f" path="res://src/overworld/coin.tscn" id="2_lr3so"]
+[ext_resource type="PackedScene" uid="uid://bnq3uuxn0jsb7" path="res://src/overworld/gift.tscn" id="3_qcpc4"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_lr3so"]
 texture = ExtResource("1_huhkp")
@@ -32,6 +33,7 @@ texture = ExtResource("1_huhkp")
 
 [sub_resource type="TileSetScenesCollectionSource" id="TileSetScenesCollectionSource_qcpc4"]
 scenes/1/scene = ExtResource("2_lr3so")
+scenes/2/scene = ExtResource("3_qcpc4")
 
 [resource]
 physics_layer_0/collision_layer = 1

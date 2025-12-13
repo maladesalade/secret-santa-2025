@@ -1,0 +1,19 @@
+[gd_scene load_steps=4 format=3 uid="uid://bnq3uuxn0jsb7"]
+
+[ext_resource type="SpriteFrames" uid="uid://dt1506ubq8ly1" path="res://assets/res/spriteframes/gift.tres" id="1_im1jw"]
+[ext_resource type="Script" uid="uid://ddt7sxv1yyxlm" path="res://src/overworld/gift.gd" id="1_ts636"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_ts636"]
+size = Vector2(16, 16)
+
+[node name="Gift" type="Area2D"]
+script = ExtResource("1_ts636")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("RectangleShape2D_ts636")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
+sprite_frames = ExtResource("1_im1jw")
+animation = &"spin"
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]

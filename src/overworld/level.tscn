@@ -23,6 +23,7 @@ shape = SubResource("SegmentShape2D_0jd2u")
 
 [node name="ItemsLayer" type="TileMapLayer" parent="."]
 z_index = 1
+tile_set = ExtResource("3_1li4w")
 
 [node name="BaseLayer" type="TileMapLayer" parent="."]
 tile_set = ExtResource("3_1li4w")
