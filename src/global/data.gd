@@ -1,25 +1,32 @@
 extends Node
 
+signal hp_set(hp: int)
 signal coins_set(coins: int)
-signal gifts_set(level: int, gifts: int)
+signal gifts_set(gifts: int)
 
 const AMOUNT_LEVELS = 8
 
-var current_level: int = 0 : set = set_current_level, get = get_current_level
+var level: int = 0 : set = set_level, get = get_level
+var hp: int = 3 : set = set_hp, get = get_hp
 var coins: int = 0 : set = set_coins, get = get_coins
-var _gifts: Array[int]
+var gifts: int = 0 : set = set_gifts, get = get_gifts
 
 
-func _init() -> void:
-	_gifts.resize(AMOUNT_LEVELS)
+func get_level() -> int:
+	return level
 
 
-func get_current_level() -> int:
-	return current_level
+func set_level(new: int) -> void:
+	level = new
 
 
-func set_current_level(new: int) -> void:
-	current_level = new
+func get_hp() -> int:
+	return hp
+
+
+func set_hp(new: int) -> void:
+	hp = new
+	hp_set.emit(new)
 
 
 func get_coins() -> int:
@@ -35,10 +42,14 @@ func add_coin() -> void:
 	set_coins(get_coins() + 1)
 
 
-func get_gifts(level: int) -> int:
-	return _gifts[level]
+func get_gifts() -> int:
+	return gifts
 
 
-func add_gift(level: int) -> void:
-	_gifts[level] += 1
-	gifts_set.emit(level, _gifts[level])
+func set_gifts(new: int) -> void:
+	gifts = new
+	gifts_set.emit(new)
+
+
+func add_gift() -> void:
+	set_gifts(get_gifts() + 1)

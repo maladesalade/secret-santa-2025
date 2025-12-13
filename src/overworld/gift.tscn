@@ -15,5 +15,6 @@ shape = SubResource("RectangleShape2D_ts636")
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
 sprite_frames = ExtResource("1_im1jw")
 animation = &"spin"
+autoplay = "spin"
 
 [connection signal="body_entered" from="." to="." method="_on_body_entered"]

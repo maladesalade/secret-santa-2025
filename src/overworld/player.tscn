@@ -26,5 +26,5 @@ offset = Vector2(-9, -30)
 [node name="Camera2D" type="Camera2D" parent="."]
 position = Vector2(0, -76)
 limit_left = 0
-limit_top = -216
-limit_bottom = 0
+limit_top = 0
+limit_bottom = 216

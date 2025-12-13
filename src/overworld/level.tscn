@@ -1,8 +1,9 @@
-[gd_scene load_steps=5 format=3 uid="uid://crp8nnyp3k1bi"]
+[gd_scene load_steps=6 format=3 uid="uid://crp8nnyp3k1bi"]
 
 [ext_resource type="Script" uid="uid://b1ta8r44ike7m" path="res://src/overworld/level.gd" id="1_s6r7r"]
 [ext_resource type="PackedScene" uid="uid://b8pkokmj8q7m1" path="res://src/overworld/player.tscn" id="2_0jd2u"]
 [ext_resource type="TileSet" uid="uid://74arejhh544p" path="res://assets/res/tilesets/tileset.tres" id="3_1li4w"]
+[ext_resource type="PackedScene" uid="uid://q2cq7xk7qp0t" path="res://src/ui/hud.tscn" id="4_eoukv"]
 
 [sub_resource type="SegmentShape2D" id="SegmentShape2D_0jd2u"]
 a = Vector2(0, -216)
@@ -13,9 +14,10 @@ script = ExtResource("1_s6r7r")
 
 [node name="Player" parent="." instance=ExtResource("2_0jd2u")]
 z_index = 1
-position = Vector2(20, -16)
+position = Vector2(20, 200)
 
 [node name="Wall" type="StaticBody2D" parent="."]
+position = Vector2(0, 216)
 collision_layer = 3
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Wall"]
@@ -23,7 +25,15 @@ shape = SubResource("SegmentShape2D_0jd2u")
 
 [node name="ItemsLayer" type="TileMapLayer" parent="."]
 z_index = 1
+position = Vector2(0, 216)
 tile_set = ExtResource("3_1li4w")
 
 [node name="BaseLayer" type="TileMapLayer" parent="."]
+position = Vector2(0, 216)
 tile_set = ExtResource("3_1li4w")
+
+[node name="CanvasLayer" type="CanvasLayer" parent="."]
+
+[node name="HUD" parent="CanvasLayer" instance=ExtResource("4_eoukv")]
+offset_right = 0.0
+offset_bottom = 0.0
