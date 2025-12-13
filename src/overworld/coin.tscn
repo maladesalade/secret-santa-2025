@@ -1,0 +1,21 @@
+[gd_scene load_steps=4 format=3 uid="uid://7a2ijha2uc6f"]
+
+[ext_resource type="SpriteFrames" uid="uid://pcrtjjnpdw6q" path="res://assets/res/spriteframes/coin.tres" id="1_0pk4l"]
+[ext_resource type="Script" uid="uid://di8t8xj13kadu" path="res://src/overworld/coin.gd" id="1_85pay"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_4b530"]
+size = Vector2(16, 16)
+
+[node name="Area2D" type="Area2D"]
+collision_layer = 0
+collision_mask = 4
+script = ExtResource("1_85pay")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("RectangleShape2D_4b530")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
+sprite_frames = ExtResource("1_0pk4l")
+animation = &"spin"
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]
