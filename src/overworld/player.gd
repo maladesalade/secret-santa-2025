@@ -1,19 +1,29 @@
 class_name Player
 extends CharacterBody2D
 
-const GRAVITY = 15
 const COYOTE_TIME_WINDOW = 0.1
 
 @export var speed: float
 @export var jump_speed: float
+@export var invincibility_length: float
 var _direction: float
+var _last_direction: float = 1
 var _air_time: float
+var _invincible: bool = false
+var _on_cooldown: bool = false
 
 @onready var _sprite: AnimatedSprite2D = $AnimatedSprite2D
 
 
+func _process(_delta: float) -> void:
+	if _invincible:
+		visible = Engine.get_frames_drawn() % 2
+
+
 func _physics_process(delta: float) -> void:
 	_direction = Input.get_axis("left", "right")
+	if abs(_direction) > 0.1:
+		_last_direction = _direction
 
 	velocity.x = speed * _direction
 
@@ -25,12 +35,18 @@ func _physics_process(delta: float) -> void:
 	if Input.is_action_just_pressed("jump") and (is_on_floor() or _air_time < COYOTE_TIME_WINDOW):
 		velocity.y = -jump_speed
 	elif not is_on_floor():
-		velocity.y += GRAVITY
+		velocity.y += Data.GRAVITY
 
 	move_and_slide()
 	play_animation()
 
 	set_collision_mask_value(1, velocity.y >= 0)
+
+
+func _input(event: InputEvent) -> void:
+	if event is InputEventKey:
+		if event.pressed and event.is_action("shoot"):
+			shoot()
 
 
 func play_animation() -> void:
@@ -40,3 +56,31 @@ func play_animation() -> void:
 		_sprite.play("walk_right")
 	else:
 		_sprite.stop()
+
+
+func hit(hp: int) -> void:
+	if _invincible:
+		return
+
+	Data.set_hp(Data.get_hp() - hp)
+	_invincible = true
+	await get_tree().create_timer(invincibility_length).timeout
+	_invincible = false
+	visible = true
+
+
+func shoot():
+	if _on_cooldown:
+		return
+
+	var bullet = preload("res://src/overworld/bullet.tscn").instantiate()
+	bullet.direction = _last_direction
+	bullet.position = Vector2(_last_direction * 8, -8)
+	add_child(bullet)
+
+	_on_cooldown = true
+	Data.timer.wait_time = Data.cooldown
+	Data.timer.start()
+	await Data.timer.timeout
+	Data.timer.stop()
+	_on_cooldown = false

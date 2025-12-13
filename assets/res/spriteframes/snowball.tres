@@ -1,0 +1,60 @@
+[gd_resource type="SpriteFrames" load_steps=9 format=3 uid="uid://db1ljtvk8mmv4"]
+
+[ext_resource type="Texture2D" uid="uid://hirn0f5s5gcr" path="res://assets/images/spritesheets/snowball.png" id="1_koupi"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ivw02"]
+atlas = ExtResource("1_koupi")
+region = Rect2(0, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_e168l"]
+atlas = ExtResource("1_koupi")
+region = Rect2(16, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_lq32u"]
+atlas = ExtResource("1_koupi")
+region = Rect2(32, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_uhuen"]
+atlas = ExtResource("1_koupi")
+region = Rect2(48, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_7nn0c"]
+atlas = ExtResource("1_koupi")
+region = Rect2(64, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_hcdqt"]
+atlas = ExtResource("1_koupi")
+region = Rect2(80, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_xf4gm"]
+atlas = ExtResource("1_koupi")
+region = Rect2(96, 0, 16, 16)
+
+[resource]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ivw02")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_e168l")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_lq32u")
+}, {
+"duration": 6.0,
+"texture": SubResource("AtlasTexture_uhuen")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_7nn0c")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_hcdqt")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_xf4gm")
+}],
+"loop": true,
+"name": &"roll",
+"speed": 15.0
+}]

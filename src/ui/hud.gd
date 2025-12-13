@@ -6,10 +6,19 @@ extends Control
 
 
 func _ready() -> void:
+	_bullet.max_value = Data.cooldown
 	update_hp(Data.hp)
 	update_gifts(Data.gifts)
 
+	Data.hp_set.connect(update_hp)
 	Data.gifts_set.connect(update_gifts)
+
+
+func _process(delta: float) -> void:
+	if Data.timer.is_stopped():
+		_bullet.value = Data.cooldown
+	else:
+		_bullet.value = Data.cooldown - Data.timer.time_left
 
 
 func update_hp(hp: int) -> void:

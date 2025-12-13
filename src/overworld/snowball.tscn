@@ -1,0 +1,29 @@
+[gd_scene load_steps=5 format=3 uid="uid://bnghq22ur4b02"]
+
+[ext_resource type="PackedScene" uid="uid://cm0s7gwsewfkr" path="res://src/overworld/enemy.tscn" id="1_tcism"]
+[ext_resource type="Script" uid="uid://1p1m878r6qtw" path="res://src/overworld/snowball.gd" id="2_j3v5q"]
+[ext_resource type="SpriteFrames" uid="uid://db1ljtvk8mmv4" path="res://assets/res/spriteframes/snowball.tres" id="3_xjvq6"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_tcism"]
+radius = 8.0
+
+[node name="Snowball" instance=ExtResource("1_tcism")]
+script = ExtResource("2_j3v5q")
+speed = 75.0
+value = 1
+initial_hp = 3
+attack = 1
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" index="0"]
+position = Vector2(0, -8)
+shape = SubResource("CircleShape2D_tcism")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." index="1"]
+position = Vector2(0, -8)
+shape = SubResource("CircleShape2D_tcism")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." index="2"]
+sprite_frames = ExtResource("3_xjvq6")
+animation = &"roll"
+autoplay = "roll"
+offset = Vector2(0, -8)

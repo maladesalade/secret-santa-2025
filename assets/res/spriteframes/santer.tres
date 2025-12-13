@@ -1,6 +1,15 @@
-[gd_resource type="SpriteFrames" load_steps=10 format=3 uid="uid://dn60bfkfjbv8j"]
+[gd_resource type="SpriteFrames" load_steps=13 format=3 uid="uid://dn60bfkfjbv8j"]
 
+[ext_resource type="Texture2D" uid="uid://be77ahm6aerxv" path="res://assets/images/spritesheets/santer_shoot.png" id="1_odctr"]
 [ext_resource type="Texture2D" uid="uid://bw1gy5voux1ww" path="res://assets/images/spritesheets/santer.png" id="1_tvp00"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_001xu"]
+atlas = ExtResource("1_odctr")
+region = Rect2(0, 0, 17, 30)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_aek3s"]
+atlas = ExtResource("1_odctr")
+region = Rect2(17, 0, 17, 30)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_tvp00"]
 atlas = ExtResource("1_tvp00")
@@ -36,6 +45,22 @@ region = Rect2(51, 0, 17, 30)
 
 [resource]
 animations = [{
+"frames": [{
+"duration": 3.0,
+"texture": SubResource("AtlasTexture_001xu")
+}],
+"loop": true,
+"name": &"shoot_left",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 3.0,
+"texture": SubResource("AtlasTexture_aek3s")
+}],
+"loop": true,
+"name": &"shoot_right",
+"speed": 5.0
+}, {
 "frames": [{
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_tvp00")

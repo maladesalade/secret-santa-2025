@@ -1,6 +1,7 @@
-[gd_scene load_steps=2 format=4 uid="uid://b4isx7kfpflyq"]
+[gd_scene load_steps=3 format=4 uid="uid://b4isx7kfpflyq"]
 
 [ext_resource type="PackedScene" uid="uid://crp8nnyp3k1bi" path="res://src/overworld/level.tscn" id="1_6gn63"]
+[ext_resource type="PackedScene" uid="uid://bnghq22ur4b02" path="res://src/overworld/snowball.tscn" id="2_nvx8n"]
 
 [node name="Level" instance=ExtResource("1_6gn63")]
 
@@ -15,6 +16,9 @@ tile_map_data = PackedByteArray("AAAAAP7/AAAAAAEAAAAAAP//AAACAAMAAAABAP7/AAAAAAE
 
 [node name="HUD" parent="CanvasLayer" index="0"]
 offset_left = 0.0
+
+[node name="Snowball" parent="." index="5" instance=ExtResource("2_nvx8n")]
+position = Vector2(136, 136)
 
 [connection signal="body_entered" from="ItemsLayer/Area2D" to="ItemsLayer/Area2D" method="_on_body_entered"]
 [connection signal="body_entered" from="ItemsLayer/Gift" to="ItemsLayer/Gift" method="_on_body_entered"]
