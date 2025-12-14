@@ -1,0 +1,15 @@
+[gd_scene load_steps=3 format=3 uid="uid://chlry30heqdcj"]
+
+[ext_resource type="PackedScene" uid="uid://cm0s7gwsewfkr" path="res://src/overworld/enemy.tscn" id="1_cmnck"]
+[ext_resource type="Texture2D" uid="uid://mw74cq65hwsl" path="res://assets/images/spritesheets/spike.png" id="2_02ehf"]
+
+[node name="Enemy" instance=ExtResource("1_cmnck")]
+value = 10000
+initial_hp = 10000
+attack = 2
+
+[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="Area2D" index="0"]
+polygon = PackedVector2Array(7, 8, 0, -6, -7, 8)
+
+[node name="Sprite2D" type="Sprite2D" parent="." index="1"]
+texture = ExtResource("2_02ehf")

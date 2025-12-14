@@ -1,8 +1,11 @@
-[gd_scene load_steps=5 format=3 uid="uid://bnghq22ur4b02"]
+[gd_scene load_steps=6 format=3 uid="uid://bnghq22ur4b02"]
 
 [ext_resource type="PackedScene" uid="uid://cm0s7gwsewfkr" path="res://src/overworld/enemy.tscn" id="1_tcism"]
 [ext_resource type="Script" uid="uid://1p1m878r6qtw" path="res://src/overworld/snowball.gd" id="2_j3v5q"]
 [ext_resource type="SpriteFrames" uid="uid://db1ljtvk8mmv4" path="res://assets/res/spriteframes/snowball.tres" id="3_xjvq6"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_j3v5q"]
+size = Vector2(16, 10)
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_tcism"]
 radius = 8.0
@@ -11,19 +14,22 @@ radius = 8.0
 script = ExtResource("2_j3v5q")
 speed = 75.0
 value = 1
-initial_hp = 3
+initial_hp = 1
 attack = 1
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" index="0"]
-position = Vector2(0, -8)
-shape = SubResource("CircleShape2D_tcism")
+position = Vector2(0, 3)
+shape = SubResource("RectangleShape2D_j3v5q")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." index="1"]
-position = Vector2(0, -8)
 shape = SubResource("CircleShape2D_tcism")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." index="2"]
 sprite_frames = ExtResource("3_xjvq6")
 animation = &"roll"
 autoplay = "roll"
-offset = Vector2(0, -8)
+
+[node name="VisibleOnScreenNotifier2D" type="VisibleOnScreenNotifier2D" parent="." index="3"]
+rect = Rect2(-24, -8, 16, 16)
+
+[connection signal="screen_entered" from="VisibleOnScreenNotifier2D" to="." method="_on_visible_on_screen_notifier_2d_screen_entered"]

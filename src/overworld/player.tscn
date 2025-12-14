@@ -4,10 +4,10 @@
 [ext_resource type="Script" uid="uid://t3gu1l64qoxv" path="res://src/overworld/player.gd" id="1_f7iyd"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_bqo4m"]
-size = Vector2(11, 18)
+size = Vector2(10, 18)
 
 [node name="Player" type="CharacterBody2D"]
-collision_layer = 24
+collision_layer = 56
 collision_mask = 3
 script = ExtResource("1_f7iyd")
 speed = 100.0
@@ -15,7 +15,7 @@ jump_speed = 300.0
 invincibility_length = 2.0
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="."]
-position = Vector2(-0.5, -9)
+position = Vector2(0, -9)
 shape = SubResource("RectangleShape2D_bqo4m")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
@@ -25,7 +25,7 @@ centered = false
 offset = Vector2(-9, -30)
 
 [node name="Camera2D" type="Camera2D" parent="."]
-position = Vector2(0, -76)
+position = Vector2(64, -76)
 limit_left = 0
 limit_top = 0
 limit_bottom = 216

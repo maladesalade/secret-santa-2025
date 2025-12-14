@@ -75,8 +75,8 @@ func shoot():
 
 	var bullet = preload("res://src/overworld/bullet.tscn").instantiate()
 	bullet.direction = _last_direction
-	bullet.position = Vector2(_last_direction * 8, -8)
-	add_child(bullet)
+	bullet.position = position + Vector2(_last_direction * 8, -8)
+	get_parent().add_child(bullet)
 
 	_on_cooldown = true
 	Data.timer.wait_time = Data.cooldown
@@ -84,3 +84,7 @@ func shoot():
 	await Data.timer.timeout
 	Data.timer.stop()
 	_on_cooldown = false
+
+
+func get_camera() -> Camera2D:
+	return $Camera2D

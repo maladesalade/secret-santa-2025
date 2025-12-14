@@ -18,7 +18,8 @@ position = Vector2(20, 200)
 
 [node name="Wall" type="StaticBody2D" parent="."]
 position = Vector2(0, 216)
-collision_layer = 3
+collision_layer = 2
+collision_mask = 0
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Wall"]
 shape = SubResource("SegmentShape2D_0jd2u")
