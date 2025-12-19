@@ -1,7 +1,6 @@
-[gd_scene load_steps=3 format=4 uid="uid://b4isx7kfpflyq"]
+[gd_scene load_steps=2 format=4 uid="uid://b4isx7kfpflyq"]
 
 [ext_resource type="PackedScene" uid="uid://crp8nnyp3k1bi" path="res://src/overworld/level.tscn" id="1_6gn63"]
-[ext_resource type="PackedScene" uid="uid://bp123h2o3ks2y" path="res://src/overworld/flag.tscn" id="2_nvx8n"]
 
 [node name="Level" instance=ExtResource("1_6gn63")]
 
@@ -17,25 +16,25 @@ tile_map_data = PackedByteArray("AAAAAP7/AAAAAAEAAAAAAP//AAACAAMAAAABAP7/AAAAAAE
 [node name="HUD" parent="CanvasLayer" index="0"]
 offset_left = 0.0
 
-[node name="Area2D" parent="." index="5" instance=ExtResource("2_nvx8n")]
-position = Vector2(2471, 176)
+[node name="Flag" parent="." index="6"]
+position = Vector2(2456, 176)
 
 [connection signal="body_entered" from="ItemsLayer/Area2D" to="ItemsLayer/Area2D" method="_on_body_entered"]
-[connection signal="body_entered" from="ItemsLayer/@Area2D@54727" to="ItemsLayer/@Area2D@54727" method="_on_body_entered"]
-[connection signal="body_entered" from="ItemsLayer/@Area2D@54728" to="ItemsLayer/@Area2D@54728" method="_on_body_entered"]
-[connection signal="body_entered" from="ItemsLayer/@Area2D@54729" to="ItemsLayer/@Area2D@54729" method="_on_body_entered"]
-[connection signal="body_entered" from="ItemsLayer/@Area2D@54730" to="ItemsLayer/@Area2D@54730" method="_on_body_entered"]
-[connection signal="body_entered" from="ItemsLayer/@Area2D@54731" to="ItemsLayer/@Area2D@54731" method="_on_body_entered"]
+[connection signal="body_entered" from="ItemsLayer/@Area2D@31518" to="ItemsLayer/@Area2D@31518" method="_on_body_entered"]
+[connection signal="body_entered" from="ItemsLayer/@Area2D@31519" to="ItemsLayer/@Area2D@31519" method="_on_body_entered"]
+[connection signal="body_entered" from="ItemsLayer/@Area2D@31520" to="ItemsLayer/@Area2D@31520" method="_on_body_entered"]
+[connection signal="body_entered" from="ItemsLayer/@Area2D@31521" to="ItemsLayer/@Area2D@31521" method="_on_body_entered"]
+[connection signal="body_entered" from="ItemsLayer/@Area2D@31522" to="ItemsLayer/@Area2D@31522" method="_on_body_entered"]
 [connection signal="body_entered" from="ItemsLayer/Gift" to="ItemsLayer/Gift" method="_on_body_entered"]
-[connection signal="body_entered" from="ItemsLayer/@Area2D@54732" to="ItemsLayer/@Area2D@54732" method="_on_body_entered"]
-[connection signal="body_entered" from="ItemsLayer/@Area2D@54733" to="ItemsLayer/@Area2D@54733" method="_on_body_entered"]
-[connection signal="body_entered" from="ItemsLayer/@Area2D@54734" to="ItemsLayer/@Area2D@54734" method="_on_body_entered"]
-[connection signal="body_entered" from="ItemsLayer/@Area2D@54735" to="ItemsLayer/@Area2D@54735" method="_on_body_entered"]
-[connection signal="body_entered" from="ItemsLayer/@Area2D@54736" to="ItemsLayer/@Area2D@54736" method="_on_body_entered"]
-[connection signal="body_entered" from="ItemsLayer/@Area2D@54748" to="ItemsLayer/@Area2D@54748" method="_on_body_entered"]
-[connection signal="body_entered" from="ItemsLayer/@Area2D@54749" to="ItemsLayer/@Area2D@54749" method="_on_body_entered"]
-[connection signal="body_entered" from="ItemsLayer/@Area2D@54753" to="ItemsLayer/@Area2D@54753" method="_on_body_entered"]
-[connection signal="body_entered" from="ItemsLayer/@Area2D@54757" to="ItemsLayer/@Area2D@54757" method="_on_body_entered"]
-[connection signal="body_entered" from="ItemsLayer/@Area2D@54765" to="ItemsLayer/@Area2D@54765" method="_on_body_entered"]
-[connection signal="body_entered" from="ItemsLayer/@Area2D@54766" to="ItemsLayer/@Area2D@54766" method="_on_body_entered"]
-[connection signal="body_entered" from="ItemsLayer/@Area2D@54767" to="ItemsLayer/@Area2D@54767" method="_on_body_entered"]
+[connection signal="body_entered" from="ItemsLayer/@Area2D@31523" to="ItemsLayer/@Area2D@31523" method="_on_body_entered"]
+[connection signal="body_entered" from="ItemsLayer/@Area2D@31524" to="ItemsLayer/@Area2D@31524" method="_on_body_entered"]
+[connection signal="body_entered" from="ItemsLayer/@Area2D@31525" to="ItemsLayer/@Area2D@31525" method="_on_body_entered"]
+[connection signal="body_entered" from="ItemsLayer/@Area2D@31526" to="ItemsLayer/@Area2D@31526" method="_on_body_entered"]
+[connection signal="body_entered" from="ItemsLayer/@Area2D@31527" to="ItemsLayer/@Area2D@31527" method="_on_body_entered"]
+[connection signal="body_entered" from="ItemsLayer/@Area2D@31539" to="ItemsLayer/@Area2D@31539" method="_on_body_entered"]
+[connection signal="body_entered" from="ItemsLayer/@Area2D@31540" to="ItemsLayer/@Area2D@31540" method="_on_body_entered"]
+[connection signal="body_entered" from="ItemsLayer/@Area2D@31544" to="ItemsLayer/@Area2D@31544" method="_on_body_entered"]
+[connection signal="body_entered" from="ItemsLayer/@Area2D@31548" to="ItemsLayer/@Area2D@31548" method="_on_body_entered"]
+[connection signal="body_entered" from="ItemsLayer/@Area2D@31556" to="ItemsLayer/@Area2D@31556" method="_on_body_entered"]
+[connection signal="body_entered" from="ItemsLayer/@Area2D@31557" to="ItemsLayer/@Area2D@31557" method="_on_body_entered"]
+[connection signal="body_entered" from="ItemsLayer/@Area2D@31558" to="ItemsLayer/@Area2D@31558" method="_on_body_entered"]

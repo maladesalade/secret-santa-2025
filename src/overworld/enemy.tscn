@@ -1,6 +1,7 @@
-[gd_scene load_steps=2 format=3 uid="uid://cm0s7gwsewfkr"]
+[gd_scene load_steps=3 format=3 uid="uid://cm0s7gwsewfkr"]
 
 [ext_resource type="Script" uid="uid://dndcfev1cau48" path="res://src/overworld/enemy.gd" id="1_3opxj"]
+[ext_resource type="AudioStream" uid="uid://ek6to3v7jbj0" path="res://assets/audio/sfx/enemy_hit.wav" id="2_lpstx"]
 
 [node name="Enemy" type="CharacterBody2D"]
 collision_layer = 4
@@ -9,5 +10,8 @@ script = ExtResource("1_3opxj")
 [node name="Area2D" type="Area2D" parent="."]
 collision_layer = 0
 collision_mask = 8
+
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("2_lpstx")
 
 [connection signal="body_entered" from="Area2D" to="." method="_on_body_entered"]

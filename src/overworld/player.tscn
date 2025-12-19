@@ -1,7 +1,8 @@
-[gd_scene load_steps=4 format=3 uid="uid://b8pkokmj8q7m1"]
+[gd_scene load_steps=5 format=3 uid="uid://b8pkokmj8q7m1"]
 
 [ext_resource type="SpriteFrames" uid="uid://dn60bfkfjbv8j" path="res://assets/res/spriteframes/santer.tres" id="1_bqo4m"]
 [ext_resource type="Script" uid="uid://t3gu1l64qoxv" path="res://src/overworld/player.gd" id="1_f7iyd"]
+[ext_resource type="AudioStream" uid="uid://d32ntu7ramvgf" path="res://assets/audio/sfx/player_hit.wav" id="3_ql5ym"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_bqo4m"]
 size = Vector2(10, 18)
@@ -31,3 +32,6 @@ limit_top = 0
 limit_bottom = 216
 
 [node name="Timer" type="Timer" parent="."]
+
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("3_ql5ym")

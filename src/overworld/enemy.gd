@@ -10,6 +10,8 @@ const INVINCIBILITY_LENGTH = 1
 var hp: int : set = set_hp, get = get_hp
 var invincible: bool = false
 
+@onready var _stream_player: AudioStreamPlayer = $AudioStreamPlayer
+
 
 func _ready() -> void:
 	hp = initial_hp
@@ -34,6 +36,7 @@ func hit(diff: int) -> void:
 	if invincible:
 		return
 
+	_stream_player.play()
 	set_hp(get_hp() - diff)
 	invincible = true
 	await get_tree().create_timer(INVINCIBILITY_LENGTH).timeout

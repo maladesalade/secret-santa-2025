@@ -1,14 +1,14 @@
-[gd_scene load_steps=7 format=3 uid="uid://crp8nnyp3k1bi"]
+[gd_scene load_steps=8 format=3 uid="uid://crp8nnyp3k1bi"]
 
 [ext_resource type="Script" uid="uid://b1ta8r44ike7m" path="res://src/overworld/level.gd" id="1_s6r7r"]
 [ext_resource type="PackedScene" uid="uid://b8pkokmj8q7m1" path="res://src/overworld/player.tscn" id="2_0jd2u"]
 [ext_resource type="TileSet" uid="uid://74arejhh544p" path="res://assets/res/tilesets/tileset.tres" id="3_1li4w"]
 [ext_resource type="PackedScene" uid="uid://q2cq7xk7qp0t" path="res://src/ui/hud.tscn" id="4_eoukv"]
 [ext_resource type="Texture2D" uid="uid://bafj3neb6fgcc" path="res://assets/images/bg/background.png" id="5_q0wnv"]
+[ext_resource type="PackedScene" uid="uid://bp123h2o3ks2y" path="res://src/overworld/flag.tscn" id="6_38wnk"]
 
-[sub_resource type="SegmentShape2D" id="SegmentShape2D_0jd2u"]
-a = Vector2(0, -216)
-b = Vector2(0, 0)
+[sub_resource type="WorldBoundaryShape2D" id="WorldBoundaryShape2D_38wnk"]
+normal = Vector2(1, 0)
 
 [node name="Level" type="Node2D"]
 script = ExtResource("1_s6r7r")
@@ -23,7 +23,7 @@ collision_layer = 2
 collision_mask = 0
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Wall"]
-shape = SubResource("SegmentShape2D_0jd2u")
+shape = SubResource("WorldBoundaryShape2D_38wnk")
 
 [node name="ItemsLayer" type="TileMapLayer" parent="."]
 z_index = 1
@@ -48,3 +48,7 @@ repeat_size = Vector2(480, 0)
 z_index = -1
 texture = ExtResource("5_q0wnv")
 centered = false
+
+[node name="Flag" parent="." instance=ExtResource("6_38wnk")]
+
+[connection signal="level_clear" from="Flag" to="." method="_on_level_clear"]

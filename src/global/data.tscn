@@ -1,8 +1,13 @@
-[gd_scene load_steps=2 format=3 uid="uid://v2nunqbepqa1"]
+[gd_scene load_steps=3 format=3 uid="uid://v2nunqbepqa1"]
 
 [ext_resource type="Script" uid="uid://caelvy5jewfxk" path="res://src/global/data.gd" id="1_qygvk"]
+[ext_resource type="AudioStream" uid="uid://0y6f0l5lpcek" path="res://assets/audio/sfx/coin.wav" id="2_n4ov0"]
 
 [node name="Data" type="Node"]
 script = ExtResource("1_qygvk")
 
 [node name="Timer" type="Timer" parent="."]
+
+[node name="Coin" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("2_n4ov0")
+max_polyphony = 100

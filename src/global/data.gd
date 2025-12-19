@@ -15,6 +15,7 @@ var cooldown: float = 3
 var bullet_strength: int = 1
 
 @onready var timer: Timer = $Timer
+@onready var _coin_sfx: AudioStreamPlayer = $Coin
 
 
 func get_level() -> int:
@@ -39,6 +40,8 @@ func get_coins() -> int:
 
 
 func set_coins(new: int) -> void:
+	if new > coins:
+		_coin_sfx.play()
 	coins = new
 	coins_set.emit(new)
 
