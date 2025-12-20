@@ -1,8 +1,48 @@
-[gd_scene load_steps=7 format=3 uid="uid://cp2rqj0t6vuaw"]
+[gd_scene load_steps=8 format=3 uid="uid://cp2rqj0t6vuaw"]
 
 [ext_resource type="Script" uid="uid://bt27f5lfn36vm" path="res://src/ui/game_over.gd" id="1_34wjx"]
 [ext_resource type="Texture2D" uid="uid://i8t00q741cfi" path="res://assets/images/bg/spotlight.png" id="1_ioouv"]
 [ext_resource type="Texture2D" uid="uid://c517tuhaq4lby" path="res://assets/images/spritesheets/santer_ded.png" id="2_34wjx"]
+[ext_resource type="Theme" uid="uid://dn6u05ob240k8" path="res://assets/res/themes/theme.tres" id="4_m2y7t"]
+
+[sub_resource type="Animation" id="Animation_34wjx"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Spotlight:modulate")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(1, 1, 1, 1)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Santer:modulate")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(1, 1, 1, 1)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Label:modulate")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(1, 1, 1, 1)]
+}
 
 [sub_resource type="Animation" id="Animation_ioouv"]
 resource_name = "animation"
@@ -43,32 +83,17 @@ tracks/2/keys = {
 "update": 0,
 "values": [Color(1, 1, 1, 0), Color(1, 1, 1, 0), Color(1, 1, 1, 1)]
 }
-
-[sub_resource type="Animation" id="Animation_34wjx"]
-length = 0.001
-tracks/0/type = "value"
-tracks/0/imported = false
-tracks/0/enabled = true
-tracks/0/path = NodePath("Spotlight:modulate")
-tracks/0/interp = 1
-tracks/0/loop_wrap = true
-tracks/0/keys = {
-"times": PackedFloat32Array(0),
-"transitions": PackedFloat32Array(1),
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("Label:modulate")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0, 9.1, 9.666667),
+"transitions": PackedFloat32Array(1, 1, 1),
 "update": 0,
-"values": [Color(1, 1, 1, 1)]
-}
-tracks/1/type = "value"
-tracks/1/imported = false
-tracks/1/enabled = true
-tracks/1/path = NodePath("Santer:modulate")
-tracks/1/interp = 1
-tracks/1/loop_wrap = true
-tracks/1/keys = {
-"times": PackedFloat32Array(0),
-"transitions": PackedFloat32Array(1),
-"update": 0,
-"values": [Color(1, 1, 1, 1)]
+"values": [Color(1, 1, 1, 0), Color(1, 1, 1, 0), Color(1, 1, 1, 1)]
 }
 
 [sub_resource type="AnimationLibrary" id="AnimationLibrary_34wjx"]
@@ -102,6 +127,22 @@ offset_top = 166.0
 offset_right = 136.0
 offset_bottom = 181.0
 texture = ExtResource("2_34wjx")
+
+[node name="Label" type="Label" parent="."]
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -61.0
+offset_top = -16.0
+offset_right = 61.0
+grow_horizontal = 2
+grow_vertical = 0
+theme = ExtResource("4_m2y7t")
+theme_override_colors/font_color = Color(0.9490196, 1, 1, 1)
+text = "Press SPACE to continue"
 
 [node name="AnimationPlayer" type="AnimationPlayer" parent="."]
 libraries = {

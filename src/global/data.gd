@@ -11,7 +11,7 @@ var level: int = 0 : set = set_level, get = get_level
 var hp: int = 3 : set = set_hp, get = get_hp
 var coins: int = 0 : set = set_coins, get = get_coins
 var gifts: int = 0 : set = set_gifts, get = get_gifts
-var cooldown: float = 3
+var cooldown: float = 2
 var bullet_strength: int = 1
 
 @onready var timer: Timer = $Timer
@@ -61,3 +61,12 @@ func set_gifts(new: int) -> void:
 
 func add_gift() -> void:
 	set_gifts(get_gifts() + 1)
+
+
+func reset() -> void:
+	set_level(0)
+	set_hp(3)
+	set_coins(0)
+	set_gifts(0)
+	cooldown = 2
+	bullet_strength = 1

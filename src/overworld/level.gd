@@ -1,6 +1,7 @@
 extends Node2D
 
 @export var id: int
+var game_overed: bool = false
 
 @onready var _player: Player = $Player
 @onready var _base_layer: TileMapLayer = $BaseLayer
@@ -22,6 +23,9 @@ func _on_hp_set(new_hp: int) -> void:
 
 
 func game_over() -> void:
+	if game_overed:
+		return
+	game_overed = true
 	MusicManager.play_music(preload("res://assets/audio/music/ded.ogg"))
 	await MusicManager.finished
 	get_tree().change_scene_to_file("res://src/ui/game_over.tscn")

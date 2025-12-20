@@ -19,6 +19,7 @@ layout_mode = 0
 offset_right = 16.0
 offset_bottom = 16.0
 texture = ExtResource("1_eqvli")
+expand_mode = 1
 stretch_mode = 1
 
 [node name="Bullet" type="TextureProgressBar" parent="."]
