@@ -12,9 +12,12 @@ func _ready() -> void:
 
 
 func _on_level_clear() -> void:
+	Data.level += 1
 	_player.state = Player.State.AUTO_MOVING
 	MusicManager.play_music(preload("res://assets/audio/music/wewishyouamerrycrisis.ogg"))
 	await MusicManager.finished
+	if Data.level < 8:
+		get_tree().change_scene_to_file("res://src/ui/shop.tscn")
 
 
 func _on_hp_set(new_hp: int) -> void:

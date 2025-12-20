@@ -1,0 +1,81 @@
+[gd_scene load_steps=6 format=3 uid="uid://dpfiehjwc5n4"]
+
+[ext_resource type="Texture2D" uid="uid://dl2igua3sjncr" path="res://assets/images/ui/btn_notpressed.png" id="1_5ycd3"]
+[ext_resource type="Script" uid="uid://jvypefs6dule" path="res://src/ui/shop.gd" id="1_d47qm"]
+[ext_resource type="Theme" uid="uid://dn6u05ob240k8" path="res://assets/res/themes/theme.tres" id="2_vtb1y"]
+[ext_resource type="PackedScene" uid="uid://b6t6wde1dl02w" path="res://src/ui/shop_button.tscn" id="3_a2n73"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_a2n73"]
+size = Vector2(60, 22)
+
+[node name="Shop" type="ColorRect"]
+offset_right = 240.0
+offset_bottom = 216.0
+mouse_filter = 2
+color = Color(0.16862746, 0.09019608, 0.105882354, 1)
+script = ExtResource("1_d47qm")
+
+[node name="ShopButton" parent="." instance=ExtResource("3_a2n73")]
+layout_mode = 0
+offset_left = 40.0
+offset_top = 62.0
+offset_right = 200.0
+offset_bottom = 102.0
+
+[node name="ShopButton2" parent="." instance=ExtResource("3_a2n73")]
+layout_mode = 0
+offset_left = 40.0
+offset_top = 108.0
+offset_right = 200.0
+offset_bottom = 148.0
+
+[node name="RichTextLabel" type="RichTextLabel" parent="."]
+layout_mode = 0
+offset_left = 40.0
+offset_top = 157.0
+offset_right = 136.0
+offset_bottom = 173.0
+theme = ExtResource("2_vtb1y")
+bbcode_enabled = true
+text = "Balance: [img]assets/images/ui/coin_smol.png[/img] 999 G"
+
+[node name="SkipButton" type="Button" parent="."]
+layout_mode = 0
+offset_left = 140.0
+offset_top = 154.0
+offset_right = 200.0
+offset_bottom = 176.0
+mouse_filter = 1
+
+[node name="NinePatchRect" type="NinePatchRect" parent="SkipButton"]
+layout_mode = 0
+offset_right = 60.0
+offset_bottom = 22.0
+mouse_filter = 1
+texture = ExtResource("1_5ycd3")
+patch_margin_left = 4
+patch_margin_top = 4
+patch_margin_right = 4
+patch_margin_bottom = 4
+
+[node name="Label" type="Label" parent="SkipButton"]
+layout_mode = 0
+offset_left = 4.0
+offset_top = 3.0
+offset_right = 56.0
+offset_bottom = 19.0
+theme = ExtResource("2_vtb1y")
+theme_override_colors/font_color = Color(0.9490196, 1, 1, 1)
+text = "Skip"
+horizontal_alignment = 1
+
+[node name="Area2D" type="Area2D" parent="SkipButton"]
+collision_layer = 32
+collision_mask = 32
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="SkipButton/Area2D"]
+position = Vector2(30, 11)
+shape = SubResource("RectangleShape2D_a2n73")
+
+[connection signal="mouse_entered" from="SkipButton/Area2D" to="." method="_on_mouse_entered"]
+[connection signal="mouse_exited" from="SkipButton/Area2D" to="." method="_on_mouse_exited"]

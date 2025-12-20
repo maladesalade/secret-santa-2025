@@ -13,6 +13,7 @@ var coins: int = 0 : set = set_coins, get = get_coins
 var gifts: int = 0 : set = set_gifts, get = get_gifts
 var cooldown: float = 2
 var bullet_strength: int = 1
+var max_hp: int = 3
 
 @onready var timer: Timer = $Timer
 @onready var _coin_sfx: AudioStreamPlayer = $Coin

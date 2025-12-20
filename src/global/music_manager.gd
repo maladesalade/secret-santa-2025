@@ -6,3 +6,5 @@ func play_music(audio: AudioStream) -> void:
 		return
 	stream = audio
 	play()
+	await finished
+	stream = null

@@ -1,0 +1,57 @@
+[gd_scene load_steps=5 format=3 uid="uid://b6t6wde1dl02w"]
+
+[ext_resource type="Texture2D" uid="uid://dl2igua3sjncr" path="res://assets/images/ui/btn_notpressed.png" id="1_m83vn"]
+[ext_resource type="Script" uid="uid://buneql6ws3wnc" path="res://src/ui/shop_button.gd" id="1_xsybw"]
+[ext_resource type="Theme" uid="uid://dn6u05ob240k8" path="res://assets/res/themes/theme.tres" id="2_xsybw"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_d47qm"]
+size = Vector2(160, 40)
+
+[node name="ShopButton" type="Button"]
+offset_right = 160.0
+offset_bottom = 40.0
+mouse_filter = 1
+script = ExtResource("1_xsybw")
+
+[node name="NinePatchRect" type="NinePatchRect" parent="."]
+layout_mode = 0
+offset_right = 160.0
+offset_bottom = 40.0
+texture = ExtResource("1_m83vn")
+patch_margin_left = 4
+patch_margin_top = 4
+patch_margin_right = 4
+patch_margin_bottom = 4
+
+[node name="RichTextLabel" type="RichTextLabel" parent="NinePatchRect"]
+layout_mode = 0
+offset_left = 4.0
+offset_top = 4.0
+offset_right = 156.0
+offset_bottom = 20.0
+theme = ExtResource("2_xsybw")
+bbcode_enabled = true
+text = "[img]assets/images/ui/heart_smol.png[/img] +2 Stat"
+horizontal_alignment = 1
+
+[node name="RichTextLabel2" type="RichTextLabel" parent="NinePatchRect"]
+layout_mode = 0
+offset_left = 4.0
+offset_top = 20.0
+offset_right = 156.0
+offset_bottom = 36.0
+theme = ExtResource("2_xsybw")
+bbcode_enabled = true
+text = "[img]assets/images/ui/coin_smol.png[/img] 999 G"
+horizontal_alignment = 1
+
+[node name="Area2D" type="Area2D" parent="."]
+collision_layer = 32
+collision_mask = 32
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D"]
+position = Vector2(80, 20)
+shape = SubResource("RectangleShape2D_d47qm")
+
+[connection signal="mouse_entered" from="Area2D" to="." method="_on_mouse_entered"]
+[connection signal="mouse_exited" from="Area2D" to="." method="_on_mouse_exited"]
