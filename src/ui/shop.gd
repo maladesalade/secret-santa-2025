@@ -8,9 +8,9 @@ var _skip_hovered: bool = false
 @onready var _label: RichTextLabel = $RichTextLabel
 @onready var _skip_texture: NinePatchRect = $SkipButton/NinePatchRect
 @onready var upgrades = [
-	{ "img_link": &"assets/images/ui/heart_smol.png", "stat": "HP", "cost": 5 + Data.level * 5, "amount": 1, "amount_str": "+1" },
-	{ "img_link": &"assets/images/ui/clock_smol.png", "stat": "Cooldown", "cost": 5 + Data.level * 5, "amount": -0.4, "amount_str": "-0.4s" },
-	{ "img_link": &"assets/images/ui/gun_smol.png", "stat": "Strength", "cost": 5 + Data.level * 5, "amount": 1, "amount_str": "+1" }
+	{ "img_link": &"assets/images/ui/heart_smol.png", "stat": "HP", "cost": 10 + Data.hp_level * 5, "amount": 1, "amount_str": "+1" },
+	{ "img_link": &"assets/images/ui/clock_smol.png", "stat": "Cooldown", "cost": 10 + Data.cooldown_level * 5, "amount": -0.4, "amount_str": "-0.4s" },
+	{ "img_link": &"assets/images/ui/gun_smol.png", "stat": "Strength", "cost": 10 + Data.strength_level * 5, "amount": 1, "amount_str": "+1" }
 ]
 
 func _ready() -> void:
@@ -57,10 +57,13 @@ func handle_btn1() -> void:
 	match _button1.stat:
 		"HP":
 			Data.max_hp += _button1.amount
+			Data.hp_level += 1
 		"Cooldown":
 			Data.cooldown -= _button1.amount
+			Data.cooldown_level += 1
 		"Strength":
 			Data.bullet_strength += _button1.amount
+			Data.strength_level += 1
 	Data.set_coins(Data.get_coins() - _button1.cost)
 	next()
 
@@ -71,10 +74,13 @@ func handle_btn2() -> void:
 	match _button2.stat:
 		"HP":
 			Data.max_hp += _button2.amount
+			Data.hp_level += 1
 		"Cooldown":
 			Data.cooldown -= _button2.amount
+			Data.cooldown_level += 1
 		"Strength":
 			Data.bullet_strength += _button2.amount
+			Data.strength_level += 1
 	Data.set_coins(Data.get_coins() - _button2.cost)
 	next()
 

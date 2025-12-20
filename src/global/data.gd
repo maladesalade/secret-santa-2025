@@ -14,6 +14,9 @@ var gifts: int = 0 : set = set_gifts, get = get_gifts
 var cooldown: float = 2
 var bullet_strength: int = 1
 var max_hp: int = 3
+var hp_level: int = 0
+var cooldown_level: int = 0
+var strength_level: int = 0
 
 @onready var timer: Timer = $Timer
 @onready var _coin_sfx: AudioStreamPlayer = $Coin
