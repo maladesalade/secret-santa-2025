@@ -16,7 +16,7 @@ func _on_level_clear() -> void:
 	_player.state = Player.State.AUTO_MOVING
 	MusicManager.play_music(preload("res://assets/audio/music/wewishyouamerrycrisis.ogg"))
 	await MusicManager.finished
-	if Data.level < 8:
+	if Data.level < 5:
 		get_tree().change_scene_to_file("res://src/ui/shop.tscn")
 
 

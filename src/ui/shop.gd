@@ -8,9 +8,27 @@ var _skip_hovered: bool = false
 @onready var _label: RichTextLabel = $RichTextLabel
 @onready var _skip_texture: NinePatchRect = $SkipButton/NinePatchRect
 @onready var upgrades = [
-	{ "img_link": &"assets/images/ui/heart_smol.png", "stat": "HP", "cost": 10 + Data.hp_level * 5, "amount": 1, "amount_str": "+1" },
-	{ "img_link": &"assets/images/ui/clock_smol.png", "stat": "Cooldown", "cost": 10 + Data.cooldown_level * 5, "amount": -0.4, "amount_str": "-0.4s" },
-	{ "img_link": &"assets/images/ui/gun_smol.png", "stat": "Strength", "cost": 10 + Data.strength_level * 5, "amount": 1, "amount_str": "+1" }
+	{
+		"img_link": &"assets/images/ui/heart_smol.png",
+		"stat": "HP",
+		"cost": 20 + Data.hp_level * 10,
+		"amount": 1,
+		"amount_str": "+1"
+	},
+	{
+		"img_link": &"assets/images/ui/clock_smol.png",
+		"stat": "Cooldown",
+		"cost": 20 + Data.cooldown_level * 10,
+		"amount": - 0.4,
+		"amount_str": "-0.4s"
+	},
+	{
+		"img_link": &"assets/images/ui/gun_smol.png",
+		"stat": "Strength",
+		"cost": 20 + Data.strength_level * 10,
+		"amount": 1,
+		"amount_str": "+1"
+	}
 ]
 
 func _ready() -> void:

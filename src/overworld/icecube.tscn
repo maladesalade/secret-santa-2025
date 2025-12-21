@@ -1,0 +1,33 @@
+[gd_scene load_steps=6 format=3 uid="uid://d2k7idu80gvyf"]
+
+[ext_resource type="PackedScene" uid="uid://cm0s7gwsewfkr" path="res://src/overworld/enemy.tscn" id="1_qscrr"]
+[ext_resource type="Script" uid="uid://c3w8b15uwr8lc" path="res://src/overworld/icecube.gd" id="2_48pxc"]
+[ext_resource type="Texture2D" uid="uid://d2ixatqhevsfy" path="res://assets/images/spritesheets/icecube.png" id="3_48pxc"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_48pxc"]
+size = Vector2(17, 15)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_wyqdm"]
+size = Vector2(17, 15)
+
+[node name="IceCube" instance=ExtResource("1_qscrr")]
+script = ExtResource("2_48pxc")
+speed = 150.0
+move_interval = 1.0
+stop_interval = 1.0
+min_dist = 200
+value = 2
+initial_hp = 3
+attack = 2
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" index="0"]
+position = Vector2(0.5, 0.5)
+shape = SubResource("RectangleShape2D_48pxc")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." index="2"]
+position = Vector2(0.5, 0.5)
+shape = SubResource("RectangleShape2D_wyqdm")
+
+[node name="Sprite2D" type="Sprite2D" parent="." index="3"]
+texture = ExtResource("3_48pxc")
+hframes = 2

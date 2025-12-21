@@ -41,6 +41,7 @@ func hit(diff: int) -> void:
 	invincible = true
 	await get_tree().create_timer(INVINCIBILITY_LENGTH).timeout
 	invincible = false
+	show()
 
 
 func die() -> void:

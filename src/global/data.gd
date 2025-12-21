@@ -17,6 +17,7 @@ var max_hp: int = 3
 var hp_level: int = 0
 var cooldown_level: int = 0
 var strength_level: int = 0
+var position: Vector2
 
 @onready var timer: Timer = $Timer
 @onready var _coin_sfx: AudioStreamPlayer = $Coin

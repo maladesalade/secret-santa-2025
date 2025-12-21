@@ -56,6 +56,7 @@ func _physics_process(delta: float) -> void:
 
 	move_and_slide()
 	play_animation()
+	Data.position = position
 
 
 func _input(event: InputEvent) -> void:
