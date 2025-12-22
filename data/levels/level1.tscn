@@ -1,6 +1,7 @@
-[gd_scene load_steps=2 format=4 uid="uid://b4isx7kfpflyq"]
+[gd_scene load_steps=3 format=4 uid="uid://b4isx7kfpflyq"]
 
 [ext_resource type="PackedScene" uid="uid://crp8nnyp3k1bi" path="res://src/overworld/level.tscn" id="1_6gn63"]
+[ext_resource type="Theme" uid="uid://dn6u05ob240k8" path="res://assets/res/themes/theme.tres" id="2_nvx8n"]
 
 [node name="Level" instance=ExtResource("1_6gn63")]
 
@@ -16,22 +17,42 @@ tile_map_data = PackedByteArray("AAAAAP7/AAAAAAEAAAAAAP//AAACAAMAAAABAP7/AAAAAAE
 [node name="Flag" parent="." index="6"]
 position = Vector2(2456, 176)
 
+[node name="Label" type="Label" parent="." index="7"]
+offset_left = 40.0
+offset_top = 76.0
+offset_right = 102.0
+offset_bottom = 111.0
+theme = ExtResource("2_nvx8n")
+theme_override_colors/font_color = Color(0.9490196, 1, 1, 1)
+text = "Press SPACE
+to jump"
+
+[node name="Label2" type="Label" parent="." index="8"]
+offset_left = 328.0
+offset_top = 113.0
+offset_right = 390.0
+offset_bottom = 148.0
+theme = ExtResource("2_nvx8n")
+theme_override_colors/font_color = Color(0.9490196, 1, 1, 1)
+text = "Press SHIFT
+to shoot"
+
 [connection signal="body_entered" from="ItemsLayer/Area2D" to="ItemsLayer/Area2D" method="_on_body_entered"]
-[connection signal="body_entered" from="ItemsLayer/@Area2D@30784" to="ItemsLayer/@Area2D@30784" method="_on_body_entered"]
-[connection signal="body_entered" from="ItemsLayer/@Area2D@30785" to="ItemsLayer/@Area2D@30785" method="_on_body_entered"]
-[connection signal="body_entered" from="ItemsLayer/@Area2D@30786" to="ItemsLayer/@Area2D@30786" method="_on_body_entered"]
-[connection signal="body_entered" from="ItemsLayer/@Area2D@30787" to="ItemsLayer/@Area2D@30787" method="_on_body_entered"]
-[connection signal="body_entered" from="ItemsLayer/@Area2D@30788" to="ItemsLayer/@Area2D@30788" method="_on_body_entered"]
+[connection signal="body_entered" from="ItemsLayer/@Area2D@38783" to="ItemsLayer/@Area2D@38783" method="_on_body_entered"]
+[connection signal="body_entered" from="ItemsLayer/@Area2D@38784" to="ItemsLayer/@Area2D@38784" method="_on_body_entered"]
+[connection signal="body_entered" from="ItemsLayer/@Area2D@38785" to="ItemsLayer/@Area2D@38785" method="_on_body_entered"]
+[connection signal="body_entered" from="ItemsLayer/@Area2D@38786" to="ItemsLayer/@Area2D@38786" method="_on_body_entered"]
+[connection signal="body_entered" from="ItemsLayer/@Area2D@38787" to="ItemsLayer/@Area2D@38787" method="_on_body_entered"]
 [connection signal="body_entered" from="ItemsLayer/Gift" to="ItemsLayer/Gift" method="_on_body_entered"]
-[connection signal="body_entered" from="ItemsLayer/@Area2D@30789" to="ItemsLayer/@Area2D@30789" method="_on_body_entered"]
-[connection signal="body_entered" from="ItemsLayer/@Area2D@30790" to="ItemsLayer/@Area2D@30790" method="_on_body_entered"]
-[connection signal="body_entered" from="ItemsLayer/@Area2D@30791" to="ItemsLayer/@Area2D@30791" method="_on_body_entered"]
-[connection signal="body_entered" from="ItemsLayer/@Area2D@30792" to="ItemsLayer/@Area2D@30792" method="_on_body_entered"]
-[connection signal="body_entered" from="ItemsLayer/@Area2D@30793" to="ItemsLayer/@Area2D@30793" method="_on_body_entered"]
-[connection signal="body_entered" from="ItemsLayer/@Area2D@30805" to="ItemsLayer/@Area2D@30805" method="_on_body_entered"]
-[connection signal="body_entered" from="ItemsLayer/@Area2D@30806" to="ItemsLayer/@Area2D@30806" method="_on_body_entered"]
-[connection signal="body_entered" from="ItemsLayer/@Area2D@30810" to="ItemsLayer/@Area2D@30810" method="_on_body_entered"]
-[connection signal="body_entered" from="ItemsLayer/@Area2D@30814" to="ItemsLayer/@Area2D@30814" method="_on_body_entered"]
-[connection signal="body_entered" from="ItemsLayer/@Area2D@30822" to="ItemsLayer/@Area2D@30822" method="_on_body_entered"]
-[connection signal="body_entered" from="ItemsLayer/@Area2D@30823" to="ItemsLayer/@Area2D@30823" method="_on_body_entered"]
-[connection signal="body_entered" from="ItemsLayer/@Area2D@30824" to="ItemsLayer/@Area2D@30824" method="_on_body_entered"]
+[connection signal="body_entered" from="ItemsLayer/@Area2D@38788" to="ItemsLayer/@Area2D@38788" method="_on_body_entered"]
+[connection signal="body_entered" from="ItemsLayer/@Area2D@38789" to="ItemsLayer/@Area2D@38789" method="_on_body_entered"]
+[connection signal="body_entered" from="ItemsLayer/@Area2D@38790" to="ItemsLayer/@Area2D@38790" method="_on_body_entered"]
+[connection signal="body_entered" from="ItemsLayer/@Area2D@38791" to="ItemsLayer/@Area2D@38791" method="_on_body_entered"]
+[connection signal="body_entered" from="ItemsLayer/@Area2D@38792" to="ItemsLayer/@Area2D@38792" method="_on_body_entered"]
+[connection signal="body_entered" from="ItemsLayer/@Area2D@38804" to="ItemsLayer/@Area2D@38804" method="_on_body_entered"]
+[connection signal="body_entered" from="ItemsLayer/@Area2D@38805" to="ItemsLayer/@Area2D@38805" method="_on_body_entered"]
+[connection signal="body_entered" from="ItemsLayer/@Area2D@38809" to="ItemsLayer/@Area2D@38809" method="_on_body_entered"]
+[connection signal="body_entered" from="ItemsLayer/@Area2D@38813" to="ItemsLayer/@Area2D@38813" method="_on_body_entered"]
+[connection signal="body_entered" from="ItemsLayer/@Area2D@38821" to="ItemsLayer/@Area2D@38821" method="_on_body_entered"]
+[connection signal="body_entered" from="ItemsLayer/@Area2D@38822" to="ItemsLayer/@Area2D@38822" method="_on_body_entered"]
+[connection signal="body_entered" from="ItemsLayer/@Area2D@38823" to="ItemsLayer/@Area2D@38823" method="_on_body_entered"]
