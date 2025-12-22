@@ -7,6 +7,7 @@ var game_overed: bool = false
 @onready var _base_layer: TileMapLayer = $BaseLayer
 
 func _ready() -> void:
+	MusicManager.play_music(preload("res://assets/audio/music/overworld.ogg"))
 	Data.hp_set.connect(_on_hp_set)
 	_player.get_camera().limit_right = _base_layer.get_used_rect().end.x * 16
 
@@ -18,6 +19,8 @@ func _on_level_clear() -> void:
 	await MusicManager.finished
 	if Data.level < 5:
 		get_tree().change_scene_to_file("res://src/ui/shop.tscn")
+	else:
+		get_tree().change_scene_to_file("res://src/ui/end_screen.tscn")
 
 
 func _on_hp_set(new_hp: int) -> void:

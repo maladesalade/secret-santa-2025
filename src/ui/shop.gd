@@ -32,6 +32,7 @@ var _skip_hovered: bool = false
 ]
 
 func _ready() -> void:
+	MusicManager.play_music(preload("res://assets/audio/music/shop.ogg"))
 	var stat = upgrades[randi() % 3]
 	_button1.img_link = stat.img_link
 	_button1.stat = stat.stat
@@ -60,7 +61,6 @@ func _on_mouse_exited() -> void:
 
 func _input(event: InputEvent) -> void:
 	if event is InputEventMouseButton and event.pressed:
-		print("a")
 		if _button1.hovered:
 			handle_btn1()
 		elif _button2.hovered:

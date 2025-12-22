@@ -2,6 +2,7 @@ extends TextureRect
 
 
 func _ready() -> void:
+	MusicManager.play_music(preload("res://assets/audio/music/haveyourselfamerrylittlecrisis.ogg"))
 	Data.reset()
 
 
