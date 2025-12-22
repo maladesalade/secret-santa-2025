@@ -2,10 +2,16 @@ class_name Bullet
 extends Area2D
 
 @export var speed: float
+@export var lifespan: float
 var direction: int
+var elapsed: float = 0
+
 
 
 func _physics_process(delta: float) -> void:
+	elapsed += delta
+	if elapsed >= lifespan:
+		queue_free()
 	position.x += speed * direction * delta
 
 
