@@ -1,0 +1,32 @@
+[gd_scene load_steps=6 format=3 uid="uid://dsb5lr5csfkuk"]
+
+[ext_resource type="PackedScene" uid="uid://cm0s7gwsewfkr" path="res://src/overworld/enemy.tscn" id="1_wxw2r"]
+[ext_resource type="Texture2D" uid="uid://djrh2sui6l0hb" path="res://assets/images/spritesheets/snowman.png" id="2_151um"]
+[ext_resource type="Script" uid="uid://cmuaxdvi8fhxo" path="res://src/overworld/snowman.gd" id="2_dllgy"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_151um"]
+size = Vector2(16, 22)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_dllgy"]
+size = Vector2(16, 26)
+
+[node name="Snowman" instance=ExtResource("1_wxw2r")]
+script = ExtResource("2_dllgy")
+bullet_speed = 100
+cooldown = 1.5
+min_dist = 300
+value = 3
+initial_hp = 2
+attack = 1
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" index="0"]
+position = Vector2(0, -3)
+shape = SubResource("RectangleShape2D_151um")
+
+[node name="Sprite2D" type="Sprite2D" parent="." index="2"]
+texture = ExtResource("2_151um")
+offset = Vector2(0, -5)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." index="3"]
+position = Vector2(0, -5)
+shape = SubResource("RectangleShape2D_dllgy")

@@ -1,0 +1,25 @@
+[gd_scene load_steps=5 format=3 uid="uid://bxlniicw0e1gx"]
+
+[ext_resource type="PackedScene" uid="uid://cm0s7gwsewfkr" path="res://src/overworld/enemy.tscn" id="1_dra1o"]
+[ext_resource type="Texture2D" uid="uid://dogcwhuduc3py" path="res://assets/images/spritesheets/bullet.png" id="2_s32df"]
+[ext_resource type="Script" uid="uid://gsem4b7cvry" path="res://src/overworld/enemy_bullet.gd" id="2_u5b78"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_u5b78"]
+size = Vector2(6, 6)
+
+[node name="Enemy" instance=ExtResource("1_dra1o")]
+script = ExtResource("2_u5b78")
+speed = 0.0
+direction = 0
+value = 1
+initial_hp = 1
+attack = 1
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" index="0"]
+shape = SubResource("RectangleShape2D_u5b78")
+
+[node name="Sprite2D" type="Sprite2D" parent="." index="2"]
+texture = ExtResource("2_s32df")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." index="3"]
+shape = SubResource("RectangleShape2D_u5b78")
