@@ -5,7 +5,7 @@
 [ext_resource type="Script" uid="uid://cmuaxdvi8fhxo" path="res://src/overworld/snowman.gd" id="2_dllgy"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_151um"]
-size = Vector2(16, 22)
+size = Vector2(12, 22)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_dllgy"]
 size = Vector2(16, 26)
